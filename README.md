@@ -2,9 +2,9 @@
 ## 1. The pipeline of BrainMLSR
 
 <p align="center">
-  <img src="figures/pipeline.png" width="500" />
+  <img src="figures/pipeline.png" width="1000" alt="BrainMLSR framework: cortical surface reconstruction, gradient-based initialization, and energy function-based multi-surface optimization." />
   <br>
-  <em>Figure 1: pipeline of BrainMLSR.</em>
+  <em>BrainMLSR framework (Figure 2 in the manuscript).</em>
 </p>
 
 Main steps:
@@ -33,12 +33,14 @@ Subject/
   └── T2FLAIR.nii.gz
 ```
 
+The current pipeline does not perform explicit resampling to 0.5 mm; the optional resampling commands in the shell script are commented out.
+
 ### Final Images:
 ```
  Result/
   ├── mri/
-      ├── T1_to_T2FLAIR_registered.mgz
-      ├── T2_05.mgz
+      ├── T1_to_T2flair_registered.mgz
+      ├── t2_flair_brain.nii.gz
 ```
 
 ### Final Hypointense Layer Surfaces:
@@ -70,9 +72,9 @@ BrainMLSR/
 │   │   └── ... (standard FreeSurfer outputs: lh.white, lh.pial, rh.white, rh.pial)
 │   │
 │   ├── mri/
-│   │   ├── T1_05.mgz
-│   │   ├── T1_to_T2FLAIR_registered.mgz
-│   │   ├── T2_05.mgz
+│   │   ├── t1_brain.nii.gz
+│   │   ├── T1_to_T2flair_registered.mgz
+│   │   ├── t2_flair_brain.nii.gz
 │   │   ├── t1.nii.gz
 │   │   ├── t2_flair.nii.gz
 │   │   └── run_recon.py
